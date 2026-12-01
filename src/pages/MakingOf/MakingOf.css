@@ -1,0 +1,30 @@
+.making-text {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 42rem;
+  margin-bottom: var(--space-8);
+}
+
+.making-photos {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.making-photo {
+  aspect-ratio: 4 / 5;
+}
+
+@media (min-width: 640px) {
+  .making-photos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .making-photos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

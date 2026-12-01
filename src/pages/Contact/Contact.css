@@ -1,0 +1,48 @@
+.contact-grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.contact-card {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.contact-heading {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.contact-big {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+a.contact-big:hover {
+  text-decoration: underline;
+}
+
+a.contact-big:active {
+  opacity: 0.7;
+}
+
+.contact-company {
+  margin-top: var(--space-8);
+}
+
+.contact-address {
+  font-style: normal;
+}
+
+@media (min-width: 768px) {
+  .contact-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

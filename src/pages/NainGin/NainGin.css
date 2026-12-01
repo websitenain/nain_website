@@ -1,0 +1,84 @@
+.gin-section + .gin-section {
+  margin-top: var(--space-8);
+}
+
+.gin-ingredients {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gin-ingredient {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.gin-ingredient-name {
+  font-size: var(--text-lg);
+}
+
+.gin-serve {
+  display: grid;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.gin-serve-photo {
+  aspect-ratio: 9 / 11;
+}
+
+.gin-serve-body {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+}
+
+.gin-serve-list {
+  display: grid;
+  width: 100%;
+  margin: 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.gin-serve-row {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.gin-serve-row dt {
+  font-weight: 600;
+}
+
+.gin-serve-row dd {
+  margin: 0;
+  color: var(--color-ink-muted);
+}
+
+.gin-serve-steps {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .gin-ingredients {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .gin-ingredients {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .gin-serve {
+    grid-template-columns: 1fr 1.1fr;
+    gap: var(--space-8);
+  }
+}
