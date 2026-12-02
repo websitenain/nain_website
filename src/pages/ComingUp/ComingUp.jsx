@@ -1,4 +1,5 @@
 import { useComingUp } from '../../hooks/useComingUp';
+import { COMING_UP } from '../../lib/content';
 import { formatDate, formatEventDate } from '../../lib/dates';
 import './ComingUp.css';
 
@@ -43,6 +44,14 @@ export default function ComingUp() {
         <p className="kicker">Agenda &amp; nieuws</p>
         <h1 className="page-title">Coming Up</h1>
       </header>
+
+      <ul className="cu-photos" aria-label="Foto's van onze stand">
+        {COMING_UP.photos.map((photo) => (
+          <li key={photo.src} className="cu-photo">
+            <img className="photo" src={photo.src} alt={photo.alt} loading="lazy" />
+          </li>
+        ))}
+      </ul>
 
       {error && <p className="notice notice-error">Het nieuws kon niet geladen worden. Probeer het later opnieuw.</p>}
 

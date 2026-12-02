@@ -3,7 +3,7 @@ import { NAIN_GIN } from '../../lib/content';
 import './NainGin.css';
 
 export default function NainGin() {
-  const { bestServe } = NAIN_GIN;
+  const { bestServe, gallery } = NAIN_GIN;
 
   return (
     <div className="page container">
@@ -26,11 +26,10 @@ export default function NainGin() {
       </section>
 
       <section className="gin-section gin-serve" aria-labelledby="gin-serve">
-        {/* FOTO: best serve */}
         <img
           className="photo gin-serve-photo"
-          src="https://placehold.co/900x1100?text=Best+Serve"
-          alt="NAIN Gin geserveerd als gin-tonic"
+          src={bestServe.photo.src}
+          alt={bestServe.photo.alt}
           loading="lazy"
         />
         <div className="gin-serve-body">
@@ -49,6 +48,17 @@ export default function NainGin() {
           </ol>
           <Link to="/bestellen" className="btn btn-primary">Bestel NAIN Gin</Link>
         </div>
+      </section>
+
+      <section className="gin-section" aria-labelledby="gin-gallery">
+        <h2 id="gin-gallery" className="section-title">{gallery.title}</h2>
+        <ul className="gin-gallery">
+          {gallery.photos.map((photo) => (
+            <li key={photo.src} className="gin-gallery-item">
+              <img className="photo" src={photo.src} alt={photo.alt} loading="lazy" />
+            </li>
+          ))}
+        </ul>
       </section>
     </div>
   );

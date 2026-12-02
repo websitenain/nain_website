@@ -5,6 +5,7 @@ import { formatIban } from '../../lib/iban';
 import { MAX_QUANTITY, FIELD_LIMITS } from '../../lib/orderRules';
 import { DELIVERY, tierLabel } from '../../lib/shipping';
 import { PICKUP_INFO, SHIPPING_INFO, COMPANY } from '../../lib/company';
+import { PRODUCT_PHOTO_FALLBACK } from '../../lib/content';
 import { FIELD_MESSAGES, FIELD_ORDER, ORDER_EMAIL_ENABLED } from '../../hooks/useOrder';
 
 export const fieldId = (name) => `order-${name}`;
@@ -65,10 +66,9 @@ export function ProductList({ order }) {
       <ul className="order-product-list">
         {order.products.map((product) => (
           <li key={product.id} className="card order-product">
-            {/* FOTO: productfoto (products.image_url) */}
             <img
               className="photo order-product-photo"
-              src={product.image_url || 'https://placehold.co/400x500?text=NAIN+Gin'}
+              src={product.image_url || PRODUCT_PHOTO_FALLBACK}
               alt=""
               loading="lazy"
             />
