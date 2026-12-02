@@ -66,9 +66,25 @@
   padding-left: 1.25rem;
 }
 
+.gin-gallery {
+  display: grid;
+  gap: var(--space-4);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gin-gallery-item {
+  aspect-ratio: 4 / 5;
+}
+
 @media (min-width: 640px) {
   .gin-ingredients {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .gin-gallery {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 

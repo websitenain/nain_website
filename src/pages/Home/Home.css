@@ -14,6 +14,8 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  /* Portrait photo: keep the faces in view when a wide screen crops it. */
+  object-position: 50% 40%;
 }
 
 .home-hero-shade {

@@ -5,11 +5,12 @@ import './Home.css';
 export default function Home() {
   return (
     <section className="home-hero">
-      {/* FOTO: de vier vennoten tijdens het samenstellen van de gin */}
       <img
         className="home-hero-photo"
-        src="https://placehold.co/1600x1000?text=Foto+van+ons+4en"
-        alt="De vier makers van NAIN Gin tijdens het samenstellen van de gin"
+        src={HOME.photo.src}
+        srcSet={HOME.photo.srcSet}
+        sizes="100vw"
+        alt={HOME.photo.alt}
         fetchpriority="high"
       />
       <div className="home-hero-shade" aria-hidden="true" />
