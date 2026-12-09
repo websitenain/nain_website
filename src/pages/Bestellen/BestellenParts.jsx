@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import Stepper from '../../components/Stepper';
-import { formatEuro } from '../../lib/money';
+import { formatEuro, formatEuroWhole } from '../../lib/money';
 import { formatIban } from '../../lib/iban';
 import { MAX_QUANTITY, FIELD_LIMITS } from '../../lib/orderRules';
-import { DELIVERY, tierLabel } from '../../lib/shipping';
+import { DELIVERY, FREE_SHIPPING_FROM_CENTS, tierLabel } from '../../lib/shipping';
 import { PICKUP_INFO, SHIPPING_INFO, COMPANY } from '../../lib/company';
-import { PRODUCT_PHOTO_FALLBACK } from '../../lib/content';
+import { PRODUCT_PHOTO_FALLBACK, PRODUCT_PHOTOS } from '../../lib/content';
 import { FIELD_MESSAGES, FIELD_ORDER, ORDER_EMAIL_ENABLED } from '../../hooks/useOrder';
 
 export const fieldId = (name) => `order-${name}`;
@@ -68,7 +68,7 @@ export function ProductList({ order }) {
           <li key={product.id} className="card order-product">
             <img
               className="photo order-product-photo"
-              src={product.image_url || PRODUCT_PHOTO_FALLBACK}
+              src={product.image_url || PRODUCT_PHOTOS[product.slug] || PRODUCT_PHOTO_FALLBACK}
               alt=""
               loading="lazy"
             />
@@ -118,30 +118,30 @@ export function DeliveryChoice({ order }) {
           </span>
         </label>
 
-        <label className="card order-option" data-checked={ship} data-disabled={!order.shippingAvailable}>
+        <label className="card order-option" data-checked={ship}>
           <input
             type="radio"
             name="delivery"
             value={DELIVERY.SHIP}
             checked={ship}
-            disabled={!order.shippingAvailable}
             onChange={() => order.setField('delivery', DELIVERY.SHIP)}
           />
           <span>
-            <strong>Verzenden</strong>
-            {order.shippingAvailable ? (
-              <>
-                <span className="order-option-text">{SHIPPING_INFO}</span>
-                <span className="order-tiers">
-                  {order.rates.map((rate) => (
-                    <span key={rate.id} className="order-tier">
-                      {tierLabel(rate)}: <strong>{formatEuro(rate.price_cents)}</strong>
-                    </span>
-                  ))}
-                </span>
-              </>
+            <strong>Verzenden</strong> <span className="muted">· gratis vanaf {formatEuroWhole(FREE_SHIPPING_FROM_CENTS)}</span>
+            <span className="order-option-text">{SHIPPING_INFO}</span>
+            {order.rates.length > 0 ? (
+              <span className="order-tiers">
+                <span>Onder {formatEuroWhole(FREE_SHIPPING_FROM_CENTS)}:</span>
+                {order.rates.map((rate) => (
+                  <span key={rate.id} className="order-tier">
+                    {tierLabel(rate)}: <strong>{formatEuro(rate.price_cents)}</strong>
+                  </span>
+                ))}
+              </span>
             ) : (
-              <span className="order-option-text">Verzenden is momenteel niet mogelijk.</span>
+              <span className="order-option-text">
+                Voor bestellingen onder {formatEuroWhole(FREE_SHIPPING_FROM_CENTS)} kan je voorlopig enkel afhalen.
+              </span>
             )}
           </span>
         </label>
@@ -225,6 +225,11 @@ export function Summary({ order }) {
           <dd>{formatEuro(order.totalCents)}</dd>
         </div>
       </dl>
+      {ship && order.subtotalCents > 0 && order.subtotalCents < FREE_SHIPPING_FROM_CENTS && (
+        <p className="field-hint">
+          Nog {formatEuro(FREE_SHIPPING_FROM_CENTS - order.subtotalCents)} tot gratis verzending.
+        </p>
+      )}
     </div>
   );
 }

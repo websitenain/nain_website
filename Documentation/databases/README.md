@@ -7,11 +7,12 @@ The site's Supabase (Postgres) tables. Each file creates one table from scratch,
 Run the files in the Supabase SQL editor, in this order:
 
 1. [01_user_roles.sql](01_user_roles.sql): logins with the `admin` role, plus the `is_admin()` and `set_updated_at()` helpers that the other files use. Run it first.
-2. [02_products.sql](02_products.sql): what can be ordered. Seeds "NAIN Gin" **switched off with no price**. Set the price, then `is_active = true`.
-3. [03_shipping_rates.sql](03_shipping_rates.sql): shipping cost per bottle count. **No tiers are seeded**, so until you add them the order page only offers pickup. Example inserts are at the bottom of the file.
+2. [02_products.sql](02_products.sql): what can be ordered. Seeds "NAIN Gin" **switched off with no price** (set the price, then `is_active = true`) and the gift box at € 54, switched on.
+3. [03_shipping_rates.sql](03_shipping_rates.sql): shipping cost per bottle count for orders under € 100. From € 100 shipping is free (`FREE_SHIPPING_FROM_CENTS` in `src/lib/shipping.js`). **No tiers are seeded**, so until you add them orders under € 100 can only be picked up. Example inserts are at the bottom of the file.
 4. [04_orders.sql](04_orders.sql): `orders`, `order_lines` and `place_order()`.
-5. [05_events.sql](05_events.sql): events on Coming Up.
-6. [06_news.sql](06_news.sql): news on Coming Up.
+5. [05_events.sql](05_events.sql): events on Partners en events.
+6. [06_news.sql](06_news.sql): news on Partners en events.
+7. [07_partners.sql](07_partners.sql): partners (restaurants, shops) with logo and website on Partners en events.
 
 Then add the admins. For each person:
 1. Invite them in Supabase → Authentication → Users.
@@ -33,6 +34,7 @@ select id, 'admin' from auth.users where email = '<their email>';
 | `order_lines` | nothing | read | everything |
 | `events` | read published rows | everything | everything |
 | `news` | read published rows dated now or earlier | everything | everything |
+| `partners` | read published rows | everything | everything |
 
 Orders never come straight from the browser. The `submit-order` function checks Turnstile, the honeypot and the rate limits, takes the prices and shipping from the database, and saves the order through `place_order()`. Only the service role may run `place_order()`.
 

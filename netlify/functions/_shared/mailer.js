@@ -118,14 +118,14 @@ function buildCustomerHtml({ order, lines, hasQr }) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NAIN Gin — bestelling ${order.id}</title>
+<title>NAIN Spirits — bestelling ${order.id}</title>
 </head>
 <body style="margin:0;padding:0;background:#ece7df;font-family:Arial,Helvetica,sans-serif;">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ece7df;">
     <tr><td align="center" style="padding:24px 12px;">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#FFFFFF;border-radius:8px;overflow:hidden;">
         <tr><td style="background:${INK};padding:22px 32px;">
-          <p style="margin:0;font-family:Georgia,serif;font-size:24px;font-weight:bold;color:#FFFFFF;">NAIN Gin</p>
+          <p style="margin:0;font-family:Georgia,serif;font-size:24px;font-weight:bold;color:#FFFFFF;">NAIN Spirits</p>
         </td></tr>
 
         <tr><td style="padding:28px 32px 0;">
@@ -192,7 +192,7 @@ function buildCustomerText({ order, lines }) {
   const text = [
     `Dag ${firstName},`,
     "",
-    "Bedankt voor je bestelling bij NAIN Gin!",
+    "Bedankt voor je bestelling bij NAIN Spirits!",
     "",
     `Bestelnummer: ${order.id}`,
     "",
@@ -257,7 +257,7 @@ export async function sendCustomerConfirmation({ order, lines }) {
       from: process.env.MAIL_FROM,
       to: { name: order.customer_name, address: order.customer_email },
       replyTo: process.env.ORDER_NOTIFY_TO?.split(",")[0]?.trim() || COMPANY.email || undefined,
-      subject: `Je bestelling ${order.id} bij NAIN Gin`,
+      subject: `Je bestelling ${order.id} bij NAIN Spirits`,
       text: buildCustomerText({ order, lines }),
       html: buildCustomerHtml({ order, lines, hasQr: attachments.length > 0 }),
       attachments,

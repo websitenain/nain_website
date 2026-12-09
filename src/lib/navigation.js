@@ -3,6 +3,6 @@ export const NAV_LINKS = [
   { to: '/the-making-of', label: 'The Making Of' },
   { to: '/nain-gin', label: 'NAIN Gin' },
   { to: '/bestellen', label: 'Bestellen' },
-  { to: '/coming-up', label: 'Coming Up' },
+  { to: '/partners-en-events', label: 'Partners en events' },
   { to: '/contact', label: 'Contact' },
 ];

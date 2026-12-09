@@ -1,4 +1,5 @@
 import { COMPANY } from '../../lib/company';
+import { CONTACT } from '../../lib/content';
 import { formatIban } from '../../lib/iban';
 import './Contact.css';
 
@@ -8,7 +9,7 @@ export default function Contact() {
       <header className="page-header">
         <p className="kicker">Contact</p>
         <h1 className="page-title">Neem contact op</h1>
-        <p className="lead">Vragen over NAIN Gin, een bestelling of een evenement? Bel of mail ons gerust.</p>
+        <p className="lead">{CONTACT.lead}</p>
       </header>
 
       <div className="contact-grid">

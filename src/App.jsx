@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react';
-import { Outlet, Route, Routes, useLocation } from 'react-router-dom';
+import { Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
 import AdminRoute from './components/AdminRoute';
 import Nav from './components/Nav';
@@ -11,7 +11,7 @@ import Home from './pages/Home/Home';
 const MakingOf = lazy(() => import('./pages/MakingOf/MakingOf'));
 const NainGin = lazy(() => import('./pages/NainGin/NainGin'));
 const Bestellen = lazy(() => import('./pages/Bestellen/Bestellen'));
-const ComingUp = lazy(() => import('./pages/ComingUp/ComingUp'));
+const PartnersEvents = lazy(() => import('./pages/PartnersEvents/PartnersEvents'));
 const Contact = lazy(() => import('./pages/Contact/Contact'));
 const NotFound = lazy(() => import('./pages/NotFound/NotFound'));
 const AdminLogin = lazy(() => import('./pages/AdminLogin/AdminLogin'));
@@ -53,7 +53,9 @@ export default function App() {
             <Route path="/the-making-of" element={<MakingOf />} />
             <Route path="/nain-gin" element={<NainGin />} />
             <Route path="/bestellen" element={<Bestellen />} />
-            <Route path="/coming-up" element={<ComingUp />} />
+            <Route path="/partners-en-events" element={<PartnersEvents />} />
+            {/* The old name of the page, for existing links. */}
+            <Route path="/coming-up" element={<Navigate to="/partners-en-events" replace />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="*" element={<NotFound />} />
           </Route>

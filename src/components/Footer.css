@@ -1,6 +1,7 @@
 .site-footer {
-  background: var(--color-ink);
-  color: color-mix(in srgb, var(--color-surface) 80%, transparent);
+  background: var(--color-black);
+  border-top: 1px solid var(--color-gold-line);
+  color: var(--color-on-black-muted);
   font-size: var(--text-sm);
   padding-top: var(--space-7);
 }
@@ -11,7 +12,7 @@
 }
 
 .site-footer a:hover {
-  color: var(--color-surface);
+  color: var(--color-gold-strong);
   text-decoration: underline;
 }
 
@@ -28,8 +29,16 @@
   font-family: var(--font-display);
   font-size: var(--text-xl);
   font-weight: 700;
-  color: var(--color-surface);
+  color: var(--color-on-black);
   letter-spacing: var(--tracking-tight);
+}
+
+.site-footer-logo span {
+  color: var(--color-gold);
+}
+
+.site-footer :focus-visible {
+  outline-color: var(--color-gold);
 }
 
 .site-footer-drink {
@@ -43,7 +52,7 @@
   font-weight: 700;
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
-  color: var(--color-surface);
+  color: var(--color-gold);
 }
 
 .site-footer-list {
@@ -64,7 +73,7 @@
   gap: var(--space-4);
   margin-top: var(--space-7);
   padding-block: var(--space-5);
-  border-top: 1px solid color-mix(in srgb, var(--color-surface) 15%, transparent);
+  border-top: 1px solid var(--color-gold-line);
   font-size: var(--text-xs);
 }
 

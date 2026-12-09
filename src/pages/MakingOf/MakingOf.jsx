@@ -9,10 +9,23 @@ export default function MakingOf() {
         <h1 className="page-title">{MAKING_OF.title}</h1>
       </header>
 
-      <div className="making-text">
-        {MAKING_OF.history.map((paragraph, i) => (
-          <p key={i} className={i === 0 ? 'lead' : undefined}>{paragraph}</p>
-        ))}
+      <div className="making-intro">
+        <div className="making-text">
+          <h2 className="making-heading">{MAKING_OF.heading}</h2>
+          {MAKING_OF.story.map((paragraph, i) => (
+            <p key={i} className={i === 0 ? 'lead' : undefined}>{paragraph}</p>
+          ))}
+          <p className="making-base">{MAKING_OF.base}</p>
+        </div>
+        <figure className="making-team">
+          <img
+            className="photo"
+            src={MAKING_OF.teamPhoto.src}
+            srcSet={MAKING_OF.teamPhoto.srcSet}
+            sizes="(min-width: 900px) 28rem, 100vw"
+            alt={MAKING_OF.teamPhoto.alt}
+          />
+        </figure>
       </div>
 
       <ul className="making-photos" aria-label="Foto's">

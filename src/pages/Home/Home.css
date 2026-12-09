@@ -1,64 +1,157 @@
-.home-hero {
+/* The homepage carries the NAIN Spirits colours: gold on black. */
+.home {
+  background: var(--color-black);
+  color: var(--color-on-black);
+}
+
+.home :focus-visible {
+  outline-color: var(--color-gold);
+}
+
+/* ── Stage photo ── */
+.home-stage {
   position: relative;
   display: grid;
-  align-items: end;
-  min-height: calc(100svh - var(--nav-height));
+  justify-items: center;
   overflow: hidden;
-  isolation: isolate;
+  /* The menu would cover the eyes and slogan at the top of the photo, so it starts just below
+     the bar. The bar stays see-through; the photo slides under it on scroll (see Nav.css). */
+  padding-top: var(--nav-height);
 }
 
-.home-hero-photo {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
+.home-stage-photo {
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  /* Portrait photo: keep the faces in view when a wide screen crops it. */
-  object-position: 50% 40%;
+  height: auto;
+  /* Never taller than ~72% of the screen, so the name and buttons peek in below it. */
+  max-width: calc((100svh - var(--nav-height)) * 0.72 * 1672 / 941);
 }
 
-.home-hero-shade {
+/* Fade the photo's edges into the black page, so a narrower photo on a wide screen looks seamless. */
+.home-stage::after {
+  content: '';
   position: absolute;
   inset: 0;
-  z-index: -1;
-  background: linear-gradient(to top, rgb(0 0 0 / 0.65), rgb(0 0 0 / 0.1) 60%);
+  pointer-events: none;
+  background:
+    linear-gradient(to top, var(--color-black), transparent 22%),
+    linear-gradient(to right, var(--color-black), transparent 6%, transparent 94%, var(--color-black));
 }
 
-.home-hero-content {
+@media (min-width: 1100px) {
+  .home-stage::after {
+    background:
+      linear-gradient(to top, var(--color-black), transparent 22%),
+      linear-gradient(to right, var(--color-black), transparent 12%, transparent 88%, var(--color-black)),
+      radial-gradient(ellipse at center, transparent 60%, var(--color-black) 100%);
+  }
+}
+
+/* ── Name, tagline and the bottle ── */
+.home-intro {
   display: grid;
+  gap: var(--space-7);
+  align-items: center;
+  padding-block: var(--space-6) var(--space-9);
+}
+
+.home-intro-text {
+  display: grid;
+  justify-items: center;
   gap: var(--space-4);
-  padding-block: var(--space-8);
-  color: var(--color-surface);
+  text-align: center;
 }
 
-.home-hero .home-hero-kicker {
-  color: inherit;
-  opacity: 0.85;
-}
-
-.home-hero-title {
+.home-title {
   font-size: var(--text-3xl);
+  font-weight: 600;
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-gold);
 }
 
-.home-hero-intro {
-  max-width: 34rem;
-  font-size: var(--text-lg);
+.home-rule {
+  display: block;
+  width: 6rem;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--color-gold), transparent);
 }
 
-.home-hero-actions {
+.home-tagline {
+  max-width: 28rem;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-style: italic;
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-on-black);
+}
+
+.home-actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: var(--space-3);
-  margin-top: var(--space-2);
+  margin-top: var(--space-3);
 }
 
-.home-hero .home-hero-secondary {
-  border-color: var(--color-surface);
-  color: var(--color-surface);
+.home .home-btn-gold {
+  background: var(--color-gold);
+  color: var(--color-gold-ink);
 }
 
-.home-hero .home-hero-secondary:hover {
-  background: rgb(255 255 255 / 0.12);
-  color: var(--color-surface);
+.home .home-btn-gold:hover {
+  background: var(--color-gold-strong);
+  color: var(--color-gold-ink);
+}
+
+.home .home-btn-outline {
+  border-color: var(--color-gold-line);
+  color: var(--color-gold);
+}
+
+.home .home-btn-outline:hover {
+  border-color: var(--color-gold);
+  color: var(--color-gold-strong);
+}
+
+.home-bottle {
+  justify-self: center;
+  width: min(100%, 26rem);
+  margin: 0;
+  padding: var(--space-2);
+  border: 1px solid var(--color-gold-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-black-2);
+  box-shadow: var(--shadow-floating);
+}
+
+.home-bottle-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+}
+
+@media (min-width: 900px) {
+  .home-intro {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-8);
+    align-items: start;
+    padding-top: var(--space-4);
+  }
+
+  /* Top-aligned (not centred against the tall bottle), so the name shows on the first screen. */
+  .home-intro-text {
+    justify-items: start;
+    padding-top: var(--space-5);
+    text-align: left;
+  }
+
+  .home-rule {
+    background: linear-gradient(to right, var(--color-gold), transparent);
+  }
+
+  .home-actions {
+    justify-content: start;
+  }
 }

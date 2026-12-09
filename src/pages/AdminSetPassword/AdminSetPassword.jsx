@@ -40,7 +40,7 @@ export default function AdminSetPassword() {
   return (
     <div className="auth-page">
       <div className="auth-box">
-        <Link to="/" className="auth-brand">NAIN Gin</Link>
+        <Link to="/" className="auth-brand">NAIN Spirits</Link>
         <div className="card auth-card">
           <div>
             <p className="kicker">Welkom</p>

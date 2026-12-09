@@ -8,6 +8,7 @@ const TABS = [
   { key: 'bestellingen', label: 'Bestellingen' },
   { key: 'evenementen', label: 'Evenementen' },
   { key: 'nieuws', label: 'Nieuws' },
+  { key: 'partners', label: 'Partners' },
 ];
 
 export default function Admin() {
@@ -21,7 +22,7 @@ export default function Admin() {
       <header className="admin-bar">
         <div className="container admin-bar-inner">
           <Link to="/" className="admin-brand">
-            NAIN Gin <span className="admin-brand-sub">Beheer</span>
+            NAIN Spirits <span className="admin-brand-sub">Beheer</span>
           </Link>
           <div className="admin-user">
             <span className="admin-user-email muted">{session?.user?.email}</span>
@@ -47,6 +48,7 @@ export default function Admin() {
         {tab === 'bestellingen' && <AdminOrders />}
         {tab === 'evenementen' && <AdminContent key="events" config={CONTENT_CONFIG.events} />}
         {tab === 'nieuws' && <AdminContent key="news" config={CONTENT_CONFIG.news} />}
+        {tab === 'partners' && <AdminContent key="partners" config={CONTENT_CONFIG.partners} />}
       </main>
     </div>
   );

@@ -2,10 +2,10 @@ import { useCallback, useEffect, useState } from 'react';
 import { supabase } from '../lib/supabase';
 
 /**
- * Create / read / update / delete for a simple admin-managed table (events, news).
+ * Create / read / update / delete for a simple admin-managed table (events, news, partners).
  * RLS allows these only for the admin role.
  */
-export function useAdminItems({ table, columns, orderBy }) {
+export function useAdminItems({ table, columns, orderBy, ascending = false }) {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -16,7 +16,7 @@ export function useAdminItems({ table, columns, orderBy }) {
     const { data, error: loadError } = await supabase
       .from(table)
       .select(columns)
-      .order(orderBy, { ascending: false })
+      .order(orderBy, { ascending })
       .limit(200);
     if (loadError) {
       console.error(`${table} laden mislukt:`, loadError);
@@ -25,7 +25,7 @@ export function useAdminItems({ table, columns, orderBy }) {
       setItems(data ?? []);
     }
     setLoading(false);
-  }, [table, columns, orderBy]);
+  }, [table, columns, orderBy, ascending]);
 
   useEffect(() => {
     load();

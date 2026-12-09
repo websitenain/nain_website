@@ -1,4 +1,4 @@
--- Events on /coming-up ("Evenementen"). Run after 01_user_roles.sql.
+-- Events on /partners-en-events ("Evenementen"). Run after 01_user_roles.sql.
 -- Managed by admins in /admin?tab=evenementen. Visitors only see published events.
 -- The length limits match the maxLength values in src/pages/Admin/AdminContent.jsx.
 

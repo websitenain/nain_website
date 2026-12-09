@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import Turnstile from '../../components/Turnstile';
 import { useOrder } from '../../hooks/useOrder';
+import { ORDER } from '../../lib/content';
 import { AgeCheck, Confirmation, CustomerFields, DeliveryChoice, focusFirstError, ProductList, Summary } from './BestellenParts';
 import './Bestellen.css';
 
@@ -32,13 +33,13 @@ export default function Bestellen() {
       <header className="page-header">
         <p className="kicker">Webshop</p>
         <h1 className="page-title">Bestellen</h1>
-        <p className="lead">Kies je flessen, haal ze gratis af of laat ze verzenden. Je betaalt via overschrijving.</p>
+        <p className="lead">{ORDER.lead}</p>
       </header>
 
       <form className="order-layout" onSubmit={handleSubmit} noValidate>
         <div className="order-main">
           <section aria-labelledby="order-products-title">
-            <h2 id="order-products-title" className="section-title">Kies je gin</h2>
+            <h2 id="order-products-title" className="section-title">{ORDER.productsTitle}</h2>
             <ProductList order={order} />
           </section>
           {canOrder && (

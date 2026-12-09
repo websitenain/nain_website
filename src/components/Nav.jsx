@@ -6,9 +6,20 @@ import './Nav.css';
 export default function Nav() {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
+  // On the homepage the bar is see-through over the photo, until the page scrolls.
+  const overlay = pathname === '/';
+  const [scrolled, setScrolled] = useState(false);
 
   // Close the mobile menu after navigating.
   useEffect(() => setOpen(false), [pathname]);
+
+  useEffect(() => {
+    if (!overlay) return undefined;
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [overlay]);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -18,9 +29,13 @@ export default function Nav() {
   }, [open]);
 
   return (
-    <header className="site-nav">
+    <header
+      className="site-nav"
+      data-overlay={overlay || undefined}
+      data-solid={overlay && (scrolled || open) ? true : undefined}
+    >
       <div className="container site-nav-inner">
-        <Link to="/" className="site-nav-brand">NAIN <span>Gin</span></Link>
+        <Link to="/" className="site-nav-brand">NAIN <span>Spirits</span></Link>
 
         <button
           type="button"

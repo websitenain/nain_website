@@ -3,24 +3,26 @@ import { NAIN_GIN } from '../../lib/content';
 import './NainGin.css';
 
 export default function NainGin() {
-  const { bestServe, gallery } = NAIN_GIN;
+  const { botanicals, perfectServe, gallery } = NAIN_GIN;
 
   return (
     <div className="page container">
-      <header className="page-header">
-        <p className="kicker">De gin</p>
-        <h1 className="page-title">{NAIN_GIN.title}</h1>
-        <p className="lead">{NAIN_GIN.intro}</p>
-      </header>
+      <div className="gin-intro">
+        <header className="page-header gin-header">
+          <p className="kicker">De gin</p>
+          <h1 className="page-title">{NAIN_GIN.title}</h1>
+          <p className="lead">{NAIN_GIN.intro}</p>
+        </header>
+        <figure className="gin-intro-photo">
+          <img className="photo" src={NAIN_GIN.photo.src} alt={NAIN_GIN.photo.alt} />
+        </figure>
+      </div>
 
-      <section className="gin-section" aria-labelledby="gin-ingredients">
-        <h2 id="gin-ingredients" className="section-title">Ingrediënten</h2>
-        <ul className="gin-ingredients">
-          {NAIN_GIN.ingredients.map((item) => (
-            <li key={item.name} className="card gin-ingredient">
-              <h3 className="gin-ingredient-name">{item.name}</h3>
-              <p className="muted">{item.note}</p>
-            </li>
+      <section className="gin-section" aria-labelledby="gin-botanicals">
+        <h2 id="gin-botanicals" className="section-title">{botanicals.title}</h2>
+        <ul className="gin-botanicals">
+          {botanicals.items.map((name) => (
+            <li key={name} className="gin-botanical">{name}</li>
           ))}
         </ul>
       </section>
@@ -28,24 +30,21 @@ export default function NainGin() {
       <section className="gin-section gin-serve" aria-labelledby="gin-serve">
         <img
           className="photo gin-serve-photo"
-          src={bestServe.photo.src}
-          alt={bestServe.photo.alt}
+          src={perfectServe.photo.src}
+          alt={perfectServe.photo.alt}
           loading="lazy"
         />
         <div className="gin-serve-body">
-          <h2 id="gin-serve" className="section-title">{bestServe.title}</h2>
-          <p className="kicker">{bestServe.summary}</p>
+          <h2 id="gin-serve" className="section-title">{perfectServe.title}</h2>
           <dl className="gin-serve-list">
-            {bestServe.items.map((item) => (
+            {perfectServe.items.map((item) => (
               <div key={item.label} className="gin-serve-row">
                 <dt>{item.label}</dt>
                 <dd>{item.value}</dd>
               </div>
             ))}
           </dl>
-          <ol className="gin-serve-steps">
-            {bestServe.steps.map((step) => <li key={step}>{step}</li>)}
-          </ol>
+          <p className="notice gin-serve-alt">{perfectServe.alternative}</p>
           <Link to="/bestellen" className="btn btn-primary">Bestel NAIN Gin</Link>
         </div>
       </section>
