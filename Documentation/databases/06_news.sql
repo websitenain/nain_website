@@ -1,4 +1,4 @@
--- News on /coming-up ("Nieuws"). Run after 01_user_roles.sql.
+-- News on /partners-en-events ("Nieuws"). Run after 01_user_roles.sql.
 -- Managed by admins in /admin?tab=nieuws. Visitors see published posts from their date on.
 -- The length limits match the maxLength values in src/pages/Admin/AdminContent.jsx.
 

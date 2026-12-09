@@ -1,8 +1,45 @@
+.making-intro {
+  display: grid;
+  gap: var(--space-7);
+  align-items: start;
+  margin-bottom: var(--space-8);
+}
+
 .making-text {
   display: grid;
   gap: var(--space-4);
   max-width: 42rem;
-  margin-bottom: var(--space-8);
+}
+
+.making-heading {
+  font-size: var(--text-xl);
+  letter-spacing: var(--tracking-tight);
+}
+
+.making-base {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-gold-line);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-ink-muted);
+}
+
+.making-team {
+  margin: 0;
+  aspect-ratio: 3 / 4;
+  /* Gold frame, like the bottle on the homepage. */
+  padding: var(--space-2);
+  border: 1px solid var(--color-gold);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-floating);
+}
+
+@media (min-width: 900px) {
+  .making-intro {
+    grid-template-columns: 1fr minmax(0, 28rem);
+    gap: var(--space-8);
+  }
 }
 
 .making-photos {

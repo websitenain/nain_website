@@ -121,6 +121,16 @@ a:hover {
   font-size: var(--text-2xl);
 }
 
+/* The gold rule from the homepage, under every page title. */
+.page-title::after {
+  content: '';
+  display: block;
+  width: 6rem;
+  height: 2px;
+  margin-top: var(--space-4);
+  background: linear-gradient(to right, var(--color-gold) 40%, transparent);
+}
+
 .lead {
   max-width: 40rem;
   font-size: var(--text-lg);
@@ -190,14 +200,17 @@ a:hover {
   transform: none;
 }
 
+/* Black and gold, like the homepage; turns gold on hover. */
 .btn-primary {
-  background: var(--color-accent);
-  color: var(--color-accent-ink);
+  background: var(--color-black);
+  border-color: var(--color-black);
+  color: var(--color-gold-strong);
 }
 
 .btn-primary:hover {
-  background: var(--color-accent-strong);
-  color: var(--color-accent-ink);
+  background: var(--color-gold);
+  border-color: var(--color-gold);
+  color: var(--color-gold-ink);
 }
 
 .btn-secondary {

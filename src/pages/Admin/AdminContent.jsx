@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useAdminItems } from '../../hooks/useAdminItems';
 import { formatDate, formatEventDate, fromLocalInput, toLocalInput } from '../../lib/dates';
 
-// Same rule as the check constraints in 05_events.sql / 06_news.sql: only http(s) links,
+// Same rule as the check constraints in 05_events.sql / 06_news.sql / 07_partners.sql: only http(s) links,
 // so nobody can store a javascript: URL that the public page would render as a link.
 const URL_RE = /^https?:\/\/\S+$/i;
 const URL_MAX = 500;
@@ -51,7 +51,35 @@ export const CONTENT_CONFIG = {
     describe: (item) => formatDate(item.published_at),
     validate: () => ({}),
   },
+  partners: {
+    table: 'partners',
+    columns: 'id, name, kind, city, website_url, logo_url, is_published',
+    orderBy: 'name',
+    ascending: true,
+    title: 'Partners',
+    newLabel: 'Nieuwe partner',
+    empty: 'Nog geen partners.',
+    fields: [
+      { name: 'name', label: 'Naam', type: 'text', required: true, maxLength: 120 },
+      { name: 'kind', label: 'Soort zaak', type: 'text', maxLength: 60, hint: 'Bijvoorbeeld restaurant, bar of wijnhandel.' },
+      { name: 'city', label: 'Gemeente', type: 'text', maxLength: 80 },
+      { name: 'website_url', label: 'Website', type: 'url', hint: 'Begint met https://' },
+      {
+        name: 'logo_url',
+        label: 'Logo (URL)',
+        type: 'url',
+        hint: 'Link naar het logo, bij voorkeur een PNG of SVG met transparante achtergrond. Begint met https://',
+      },
+      { name: 'is_published', label: 'Tonen op de site', type: 'checkbox' },
+    ],
+    defaults: () => ({ is_published: true }),
+    itemTitle: (item) => item.name,
+    describe: (item) => [item.kind, item.city].filter(Boolean).join(' · '),
+    validate: () => ({}),
+  },
 };
+
+const titleOf = (config, item) => (config.itemTitle ? config.itemTitle(item) : item.title);
 
 function toForm(fields, item) {
   const form = {};
@@ -198,7 +226,7 @@ export default function AdminContent({ config }) {
   }
 
   async function handleDelete(item) {
-    if (!window.confirm(`"${item.title}" definitief verwijderen?`)) return;
+    if (!window.confirm(`"${titleOf(config, item)}" definitief verwijderen?`)) return;
     setListError(await remove(item.id));
   }
 
@@ -232,7 +260,7 @@ export default function AdminContent({ config }) {
           <li key={item.id} className="card admin-item">
             <div className="admin-item-text">
               <p className="admin-order-name">
-                {item.title}
+                {titleOf(config, item)}
                 {!item.is_published && <span className="admin-badge">Verborgen</span>}
               </p>
               <p className="admin-order-meta muted">{config.describe(item)}</p>

@@ -1,22 +1,47 @@
+.gin-intro {
+  display: grid;
+  gap: var(--space-6);
+  margin-bottom: var(--space-8);
+}
+
+.gin-header {
+  margin-bottom: 0;
+}
+
+.gin-intro-photo {
+  justify-self: center;
+  width: min(100%, 24rem);
+  margin: 0;
+  aspect-ratio: 2 / 3;
+  /* Gold frame, like the bottle on the homepage. */
+  padding: var(--space-2);
+  border: 1px solid var(--color-gold);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-floating);
+}
+
 .gin-section + .gin-section {
   margin-top: var(--space-8);
 }
 
-.gin-ingredients {
+/* The botanicals: names only, one row on wide screens, separated by hairlines. */
+.gin-botanicals {
   display: grid;
-  gap: var(--space-4);
   margin: 0;
   padding: 0;
   list-style: none;
+  border-top: 1px solid var(--color-gold-line);
 }
 
-.gin-ingredient {
-  display: grid;
-  gap: var(--space-2);
-}
-
-.gin-ingredient-name {
-  font-size: var(--text-lg);
+.gin-botanical {
+  padding-block: var(--space-4);
+  border-bottom: 1px solid var(--color-gold-line);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
 }
 
 .gin-serve {
@@ -59,11 +84,8 @@
   color: var(--color-ink-muted);
 }
 
-.gin-serve-steps {
-  display: grid;
-  gap: var(--space-2);
-  margin: 0;
-  padding-left: 1.25rem;
+.gin-serve-alt {
+  width: 100%;
 }
 
 .gin-gallery {
@@ -79,18 +101,29 @@
 }
 
 @media (min-width: 640px) {
-  .gin-ingredients {
+  .gin-botanicals {
     grid-template-columns: repeat(2, 1fr);
+    column-gap: var(--space-6);
   }
 
   .gin-gallery {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (min-width: 900px) {
-  .gin-ingredients {
-    grid-template-columns: repeat(3, 1fr);
+  .gin-intro {
+    grid-template-columns: 1fr minmax(0, 24rem);
+    gap: var(--space-8);
+    align-items: center;
+  }
+
+  .gin-botanicals {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .gin-botanical {
+    padding-block: var(--space-5);
   }
 
   .gin-serve {

@@ -48,7 +48,11 @@ create policy "Admins manage products" on public.products
   with check (public.is_admin());
 
 -- ── Seed ──
--- TODO (owners): set the real price, volume and alcohol %, then switch it on:
+-- The photos for these slugs come from public/images/ (PRODUCT_PHOTOS in src/lib/content.js),
+-- so image_url stays empty unless you want another photo from an https:// link.
+-- TODO (owners): set the real price, volume and alcohol % of the bottle, then switch it on:
 --   update public.products set price_cents = 3500, abv = 42.0, is_active = true where slug = 'nain-gin';
-insert into public.products (slug, name, description, volume_ml, rank)
-values ('nain-gin', 'NAIN Gin', 'Onze dry gin, samengesteld in Beveren.', 700, 1);
+insert into public.products (slug, name, description, volume_ml, price_cents, is_active, rank)
+values
+  ('nain-gin', 'NAIN Gin', null, 700, 0, false, 1),
+  ('geschenkdoos', 'NAIN Gin geschenkdoos', 'Een fles NAIN Gin met tonic, botanicals en een infoblad, in een geschenkdoos.', null, 5400, true, 2);

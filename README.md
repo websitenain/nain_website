@@ -1,6 +1,6 @@
 # NAIN Gin website
 
-The website of NAIN Spirits VOF: Home, The Making Of, NAIN Gin (ingredients and Best Serve), Bestellen (an order form with bank transfer and a QR code), Coming Up (events and news) and Contact. Werner and Luc manage orders, events and news at `/admin`.
+The website of NAIN Spirits VOF: Home, The Making Of, NAIN Gin (ingredients and Best Serve), Bestellen (an order form with bank transfer and a QR code), Partners en events (partners, events and news) and Contact. Werner and Luc manage orders, events, news and partners at `/admin`.
 
 **Stack:** Vite + React 18 (JavaScript), react-router v7, plain CSS, Supabase (database and logins), Netlify (hosting and functions), Cloudflare Turnstile (spam protection), and SMTP for e-mail.
 
@@ -13,7 +13,7 @@ npm run dev                  # site only, at http://localhost:5173
 npm run dev:functions        # site + Netlify functions (needed to place an order), via netlify dev
 ```
 
-Without Supabase values the public pages still render. Products, Coming Up and logins then show a "not available" state.
+Without Supabase values the public pages still render. Products, Partners en events and logins then show a "not available" state.
 
 ## Setup checklist (once)
 

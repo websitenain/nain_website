@@ -4,7 +4,7 @@
   z-index: 40;
   background: color-mix(in srgb, var(--color-bg) 92%, transparent);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-gold-line);
 }
 
 .site-nav-inner {
@@ -24,7 +24,7 @@
 }
 
 .site-nav-brand span {
-  color: var(--color-accent);
+  color: var(--color-gold-deep);
 }
 
 .site-nav-brand:hover {
@@ -155,5 +155,73 @@
   .site-nav-link:hover::after,
   .site-nav-link.active::after {
     transform: scaleX(1);
+  }
+}
+
+/* ── Homepage: see-through over the photo, in gold and light text ── */
+.site-nav[data-overlay] {
+  /* Stays sticky, but takes no room, so the photo runs up behind it. */
+  margin-bottom: calc(-1 * var(--nav-height));
+  background: transparent;
+  backdrop-filter: none;
+  border-bottom-color: transparent;
+}
+
+/* The dark, frosted background fades in once the page scrolls (or the mobile menu opens). */
+.site-nav[data-overlay]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: color-mix(in srgb, var(--color-black) 82%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--color-gold-line);
+  opacity: 0;
+  transition: opacity var(--dur-med) var(--ease-out);
+}
+
+.site-nav[data-solid]::before {
+  opacity: 1;
+}
+
+.site-nav[data-overlay] :focus-visible {
+  outline-color: var(--color-gold);
+}
+
+.site-nav[data-overlay] .site-nav-brand,
+.site-nav[data-overlay] .site-nav-brand:hover {
+  color: var(--color-on-black);
+}
+
+.site-nav[data-overlay] .site-nav-brand span {
+  color: var(--color-gold);
+}
+
+.site-nav[data-overlay] .site-nav-link {
+  color: var(--color-on-black);
+}
+
+.site-nav[data-overlay] .site-nav-link:hover,
+.site-nav[data-overlay] .site-nav-link.active {
+  color: var(--color-gold);
+}
+
+.site-nav[data-overlay] .site-nav-toggle {
+  border-color: var(--color-gold-line);
+  background: color-mix(in srgb, var(--color-black) 40%, transparent);
+}
+
+.site-nav[data-overlay] .site-nav-toggle-bar {
+  background: var(--color-on-black);
+}
+
+.site-nav[data-overlay] .site-nav-menu {
+  background: var(--color-black);
+  border-bottom-color: var(--color-gold-line);
+}
+
+@media (min-width: 900px) {
+  .site-nav[data-overlay] .site-nav-menu {
+    background: none;
   }
 }

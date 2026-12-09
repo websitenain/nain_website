@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { supabase } from '../lib/supabase';
 import { callFunction } from '../lib/netlifyFunctions';
 import { checkCustomer, MAX_QUANTITY } from '../lib/orderRules';
-import { canShip, DELIVERY, shippingCents } from '../lib/shipping';
+import { DELIVERY, shippingCents } from '../lib/shipping';
 
 // Same flag as the submit-order function reads, so page and server agree on whether a mail goes out.
 export const ORDER_EMAIL_ENABLED = import.meta.env.VITE_ORDER_EMAIL_ENABLED === 'true';
@@ -32,8 +32,8 @@ export const FIELD_MESSAGES = {
   INVALID_NOTE: 'Je opmerking is te lang.',
   INVALID_DELIVERY: 'Kies afhalen of verzenden.',
   AGE_NOT_CONFIRMED: 'Je moet 18 jaar of ouder zijn om alcohol te bestellen.',
-  EMPTY_ORDER: 'Kies minstens één fles.',
-  NO_SHIPPING: 'Verzenden is niet mogelijk voor dit aantal flessen. Kies afhalen of neem contact met ons op.',
+  EMPTY_ORDER: 'Kies minstens één product.',
+  NO_SHIPPING: 'Deze bestelling kunnen we nog niet verzenden. Vanaf € 100 verzenden we gratis; kies anders afhalen of neem contact met ons op.',
 };
 
 const ERROR_MESSAGES = {
@@ -100,8 +100,6 @@ export function useOrder() {
     reload();
   }, [reload]);
 
-  const shippingAvailable = canShip(shop.rates);
-
   const lines = useMemo(
     () => shop.products
       .filter((p) => (cart[p.id] ?? 0) > 0)
@@ -110,7 +108,7 @@ export function useOrder() {
   );
   const bottles = lines.reduce((sum, l) => sum + l.quantity, 0);
   const subtotalCents = lines.reduce((sum, l) => sum + l.totalCents, 0);
-  const shipping = bottles > 0 ? shippingCents(shop.rates, bottles, form.delivery) : 0;
+  const shipping = bottles > 0 ? shippingCents(shop.rates, bottles, form.delivery, subtotalCents) : 0;
   const totalCents = subtotalCents + (shipping ?? 0);
 
   function setQuantity(product, quantity) {
@@ -185,7 +183,6 @@ export function useOrder() {
     subtotalCents,
     shippingCents: shipping,
     totalCents,
-    shippingAvailable,
     form,
     setField,
     setQuantity,

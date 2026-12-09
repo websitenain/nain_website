@@ -1,0 +1,183 @@
+.pe-photos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+  margin: 0 0 var(--space-8);
+  padding: 0;
+  list-style: none;
+}
+
+.pe-photo {
+  aspect-ratio: 4 / 3;
+}
+
+.pe-section + .pe-section {
+  margin-top: var(--space-8);
+}
+
+.pe-section-intro {
+  margin: 0 0 var(--space-5);
+  max-width: 40rem;
+  color: var(--color-ink-muted);
+}
+
+/* ── Partners ── */
+.pe-partners {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pe-partner {
+  display: grid;
+}
+
+.pe-partner-card {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  color: inherit;
+  text-decoration: none;
+  transition: transform var(--dur-med) var(--ease-spring);
+}
+
+/* The lifted shadow fades in on hover, so only opacity animates. */
+.pe-partner-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: var(--shadow-floating);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-med) var(--ease-out);
+}
+
+a.pe-partner-card:hover {
+  transform: translateY(-3px);
+}
+
+a.pe-partner-card:hover::after {
+  opacity: 1;
+}
+
+a.pe-partner-card:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+a.pe-partner-card:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+.pe-partner-logo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 2;
+  margin-bottom: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-2);
+  overflow: hidden;
+}
+
+/* Pinned to the frame, so a tall or square logo can't stretch it. */
+.pe-partner-logo img {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: var(--space-3);
+  object-fit: contain;
+}
+
+.pe-partner-initials {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-tight);
+  text-align: center;
+  color: var(--color-ink-muted);
+}
+
+.pe-partner-name {
+  font-weight: 700;
+}
+
+.pe-partner-meta {
+  font-size: var(--text-sm);
+}
+
+@media (min-width: 640px) {
+  .pe-partners {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .pe-partners {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+}
+
+.pe-list {
+  display: grid;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pe-event,
+.pe-news {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.pe-news {
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.pe-image {
+  aspect-ratio: 16 / 10;
+}
+
+.pe-body {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+}
+
+.pe-title {
+  font-size: var(--text-xl);
+}
+
+.pe-text {
+  white-space: pre-line;
+}
+
+.pe-link {
+  font-weight: 600;
+  justify-self: start;
+}
+
+.pe-link:active {
+  opacity: 0.7;
+}
+
+@media (min-width: 768px) {
+  .pe-event:has(.pe-image),
+  .pe-news:has(.pe-image) {
+    grid-template-columns: 16rem 1fr;
+    gap: var(--space-6);
+  }
+}

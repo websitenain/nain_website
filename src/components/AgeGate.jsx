@@ -44,7 +44,7 @@ export default function AgeGate() {
   return (
     <div className="age-gate" role="dialog" aria-modal="true" aria-labelledby="age-gate-title">
       <div className="age-gate-panel">
-        <p className="kicker">NAIN Gin</p>
+        <p className="kicker">NAIN Spirits</p>
         <h2 id="age-gate-title" className="age-gate-title">Ben je 18 jaar of ouder?</h2>
         {refused ? (
           <p className="age-gate-text">

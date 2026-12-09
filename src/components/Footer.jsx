@@ -9,7 +9,7 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="container site-footer-grid">
         <div className="site-footer-brand">
-          <p className="site-footer-logo">NAIN Gin</p>
+          <p className="site-footer-logo">NAIN <span>Spirits</span></p>
           <p className="site-footer-drink">{RESPONSIBLE_DRINKING}</p>
         </div>
 

@@ -164,7 +164,7 @@ export default async (request, context) => {
 
   const bottles = savedLines.reduce((sum, l) => sum + l.quantity, 0);
   const subtotalCents = savedLines.reduce((sum, l) => sum + l.unit_price_cents * l.quantity, 0);
-  const shipping = shippingCents(ratesResult.data, bottles, customer.delivery);
+  const shipping = shippingCents(ratesResult.data, bottles, customer.delivery, subtotalCents);
   if (shipping === null) {
     return fail("NO_SHIPPING", 409, { field: "delivery" });
   }
